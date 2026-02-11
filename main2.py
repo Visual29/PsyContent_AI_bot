@@ -1,14 +1,18 @@
+import asyncio
+import os  # Добавь это обязательно!
 from aiogram import Bot, Dispatcher, types
 from aiogram.filters import Command
 from groq import Groq
 
-# --- ТВОИ ДАННЫЕ ---
-BOT_TOKEN = "...
-GROQ_API_KEY = "gsk..."
+# ТЕПЕРЬ МЫ НЕ ПИШЕМ КЛЮЧИ ТУТ, А БЕРЕМ ИХ ИЗ СИСТЕМЫ
+BOT_TOKEN = os.getenv("BOT_TOKEN")
+GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 
 client = Groq(api_key=GROQ_API_KEY)
 bot = Bot(token=BOT_TOKEN)
 dp = Dispatcher()
+# ... остальной код без изменений ...
+
 
 SYSTEM_PROMPT = (
     "Ты — эксперт-психиатр, сомнолог. Пиши на русском языке. "
@@ -37,3 +41,4 @@ async def main():
 
 if __name__ == "__main__":
     asyncio.run(main())
+
